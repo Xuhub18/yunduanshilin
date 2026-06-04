@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>云端狮林</title>
+    <meta name="theme-color" content="#f7f4ec" />
+    <link rel="manifest" href="./manifest.webmanifest?v=7" />
+    <link rel="stylesheet" href="./styles.css?v=7" />
+  </head>
+  <body>
+    <main class="app" aria-label="云端狮林沉浸式导览">
+      <section class="opening" id="opening" aria-label="画卷开场">
+        <div class="paper-grain"></div>
+        <div class="mist mist-a"></div>
+        <div class="mist mist-b"></div>
+        <div class="scroll-panel">
+          <div class="scroll-edge left"></div>
+          <div class="scroll-edge right"></div>
+          <div class="opening-title">
+            <span>云端狮林</span>
+            <small>人道我居城市里，我疑身在万山中。</small>
+          </div>
+          <img src="./建筑抠图.png" alt="水墨狮子林主视觉" class="opening-image" />
+        </div>
+        <button class="skip-opening" id="skipOpening" type="button">入园</button>
+      </section>
+
+      <section class="garden" id="garden">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Lion Grove Garden</p>
+            <h1>云端狮林</h1>
+          </div>
+          <img src="./电子信息工程学院标注透明.png" alt="电子信息工程学院" class="college-mark" />
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="cloud cloud-a"></div>
+          <div class="cloud cloud-b"></div>
+          <div class="scene-canvas" id="sceneCanvas">
+            <img src="./建筑抠图.png" alt="2.5D 水墨狮子林" class="hero-ink active" id="inkView" />
+            <div class="living-ink" aria-hidden="true">
+              <div class="water-stream stream-a"></div>
+              <div class="water-stream stream-b"></div>
+              <div class="water-glint glint-a"></div>
+              <div class="water-glint glint-b"></div>
+              <div class="tree-breath tree-a"></div>
+              <div class="tree-breath tree-b"></div>
+              <div class="tree-breath tree-c"></div>
+            </div>
+            <div class="scene-hotspots" id="sceneHotspots" aria-label="图上地点选择"></div>
+            <div class="scene-beacon" id="sceneBeacon" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <nav class="scene-strip" id="sceneStrip" aria-label="地点快速切换"></nav>
+
+        <article class="detail-card" id="detailCard" aria-live="polite">
+          <button class="close-card" id="closeCard" type="button" aria-label="关闭">×</button>
+          <div class="gallery">
+            <button class="gallery-nav" id="prevImage" type="button" aria-label="上一张">‹</button>
+            <button class="image-open" id="openImage" type="button" aria-label="放大查看图片">
+              <img id="cardImage" alt="" />
+            </button>
+            <button class="gallery-nav" id="nextImage" type="button" aria-label="下一张">›</button>
+          </div>
+          <p class="image-hint">点击图片放大预览</p>
+          <div class="card-copy">
+            <div class="copy-main">
+              <p class="card-kicker" id="cardKicker">当前地点</p>
+              <div class="title-row">
+                <h2 id="cardTitle"></h2>
+                <button class="read-button" type="button" aria-label="学子朗读">学子朗读</button>
+              </div>
+              <div class="ink-rule" aria-hidden="true"></div>
+              <p class="card-description" id="cardDescription"></p>
+            </div>
+            <aside class="poem-slip" aria-label="意境短句">
+              <span id="cardSubtitle"></span>
+            </aside>
+          </div>
+          <div class="card-actions">
+            <button id="prevScene" type="button">上一景</button>
+            <button id="nextScene" type="button">下一景</button>
+          </div>
+        </article>
+
+        <footer class="site-watermark" aria-label="制作信息">
+          <strong>照片拍摄：史殊姝</strong>
+          <strong>网页制作：许宇韬</strong>
+          <strong>学子朗读：***</strong>
+          <strong>苏州科技大学电子与信息工程学院</strong>
+        </footer>
+
+        <div class="lightbox" id="lightbox" aria-hidden="true">
+          <button class="lightbox-close" id="closeLightbox" type="button" aria-label="关闭大图">×</button>
+          <button class="lightbox-nav" id="lightboxPrev" type="button" aria-label="上一张">‹</button>
+          <img id="lightboxImage" alt="" />
+          <button class="lightbox-nav" id="lightboxNext" type="button" aria-label="下一张">›</button>
+          <p id="lightboxCaption"></p>
+        </div>
+
+        <div class="tour-viewer" id="tourViewer" aria-hidden="true">
+          <button class="tour-close" id="closeTour" type="button" aria-label="退出巡游">×</button>
+          <div class="tour-frame">
+            <img id="tourImage" alt="" />
+          </div>
+          <div class="tour-panel">
+            <p id="tourKicker">学子朗读</p>
+            <h3 id="tourTitle"></h3>
+            <p id="tourCaption"></p>
+            <div class="tour-progress"><span id="tourProgress"></span></div>
+          </div>
+          <button class="tour-nav tour-prev" id="tourPrev" type="button" aria-label="上一张">‹</button>
+          <button class="tour-nav tour-next" id="tourNext" type="button" aria-label="下一张">›</button>
+          <audio id="tourAudio" preload="auto"></audio>
+        </div>
+        <audio id="bgmAudio" preload="auto"></audio>
+      </section>
+    </main>
+    <script src="./data/scenes.js?v=7"></script>
+    <script src="./app.js?v=7"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    </script>
+  </body>
+</html>

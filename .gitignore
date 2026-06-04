@@ -1,0 +1,6 @@
+*.zip
+*.ncm
+音频/
+dist/
+Windows演示包/
+.DS_Store

@@ -1,0 +1,19 @@
+{
+  "name": "云端狮林",
+  "short_name": "云端狮林",
+  "description": "水墨风 2.5D 狮子林沉浸式导览",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#f7f4ec",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
